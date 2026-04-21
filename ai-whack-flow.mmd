@@ -1,0 +1,66 @@
+---
+title: AI Whack - User Flow
+---
+flowchart TD
+    A([User visits AI Whack]) --> B{Signed in?}
+    B -->|No| C[Browse / Leaderboard / Rules]
+    B -->|No| D[Sign In via GitHub / Demo]
+    B -->|Yes| E[Dashboard with recent whacks]
+
+    D --> E
+    C --> F{Wants to submit?}
+    F -->|Yes| D
+    F -->|No| C
+
+    E --> G[Submit a Whack]
+    G --> H[Enter prompt words]
+    H --> I{Word count <= 10?}
+    I -->|No| J[Show INVALID - reduce words]
+    J --> H
+    I -->|Yes| K[Select AI model]
+    K --> L[Upload screenshot proof]
+    L --> M{Valid image < 5MB?}
+    M -->|No| N[Show error]
+    N --> L
+    M -->|Yes| O[Preview submission]
+    O --> P{Rate limited?}
+    P -->|Yes| Q[Show rate limit message]
+    P -->|No| R[Submit Whack]
+
+    R --> S[Calculate word count]
+    S --> T[Assign tier badge]
+    T --> U{Word count}
+    U -->|2| V[LEGENDARY - Gold glow - 5x multiplier]
+    U -->|3| W[EPIC - Purple - 3.33x]
+    U -->|4| X[RARE - Blue - 2.5x]
+    U -->|5| Y[UNCOMMON - Green - 2x]
+    U -->|6-7| Z[COMMON - Silver - 1.4-1.7x]
+    U -->|8-10| AA[NOVICE - Bronze - 1-1.25x]
+
+    V & W & X & Y & Z & AA --> AB[Whack appears in Browse feed]
+
+    AB --> AC{Community interaction}
+    AC --> AD[Upvote / Downvote]
+    AC --> AE[Rate comprehensiveness 1-5 stars]
+    AC --> AF[Flag for review]
+
+    AD --> AG[Recalculate WAC Score]
+    AE --> AG
+    AG --> AH[Update leaderboard position]
+
+    AF --> AI{5+ flags?}
+    AI -->|Yes| AJ[Auto-hide for admin review]
+    AI -->|No| AK[Keep active]
+
+    AH --> AL{Top 3?}
+    AL -->|Yes| AM[Hall of Fame podium display]
+    AL -->|No| AN[Ranked table position]
+
+    style V fill:#78350F,stroke:#F59E0B,color:#F59E0B
+    style W fill:#581C87,stroke:#A855F7,color:#A855F7
+    style X fill:#1E3A5F,stroke:#3B82F6,color:#3B82F6
+    style Y fill:#14532D,stroke:#22C55E,color:#22C55E
+    style Z fill:#334155,stroke:#94A3B8,color:#94A3B8
+    style AA fill:#451A03,stroke:#D97706,color:#D97706
+    style AM fill:#78350F,stroke:#F59E0B,color:#FFF
+    style R fill:#4F46E5,stroke:#6366F1,color:#FFF
